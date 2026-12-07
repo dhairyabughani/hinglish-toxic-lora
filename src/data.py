@@ -26,6 +26,9 @@ def load_csv(path: str, text_col: str = "text", label_col: str = "label") -> pd.
     if text_col not in df or label_col not in df:
         raise ValueError(f"CSV must contain '{text_col}' and '{label_col}' columns, found {list(df.columns)}")
     df = df[[text_col, label_col]].dropna().rename(columns={text_col: "text", label_col: "label"})
+    if pd.api.types.is_float_dtype(df["label"]) and (df["label"] % 1 == 0).all():
+        df["label"] = df["label"].astype(int)  # 1.0 -> 1
+    df["label"] = df["label"].astype(str)  # labels are always strings downstream (HF config friendly)
     df["text"] = df["text"].map(clean_text)
     df = df[df["text"].str.len() > 0].reset_index(drop=True)
     return df

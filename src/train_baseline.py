@@ -21,9 +21,11 @@ def main():
     ap.add_argument("--data", default="data/dataset.csv")
     ap.add_argument("--out", default="outputs/baseline")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--text-col", default="text")
+    ap.add_argument("--label-col", default="label")
     args = ap.parse_args()
 
-    df = load_csv(args.data)
+    df = load_csv(args.data, args.text_col, args.label_col)
     train, val, test = make_splits(df, seed=args.seed)
 
     word = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)

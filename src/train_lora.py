@@ -73,9 +73,11 @@ def main():
     ap.add_argument("--alpha", type=int, default=32)
     ap.add_argument("--dropout", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--text-col", default="text")
+    ap.add_argument("--label-col", default="label")
     args = ap.parse_args()
 
-    df = load_csv(args.data)
+    df = load_csv(args.data, args.text_col, args.label_col)
     labels = sorted(df["label"].unique())
     label2id = {l: i for i, l in enumerate(labels)}
     id2label = {i: l for l, i in label2id.items()}

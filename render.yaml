@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: hinglish-toxic-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health

@@ -100,22 +100,22 @@ LoRA per-class results:
 Confusion matrix (rows = true, columns = predicted): `[[1848, 522], [758, 1298]]`.
 The model misses about 37% of toxic texts (758 false negatives).
 
-## Serve
+## Serve (ONNX Runtime)
+The API runs an int8-quantized ONNX model, without torch or transformers at runtime.
 ```bash
+pip install torch -r requirements-export.txt -r requirements-serve.txt
+python scripts/export_onnx.py            # needs outputs/lora/adapter
 uvicorn src.api:app --port 8000
 curl -X POST localhost:8000/predict -H "Content-Type: application/json" \
      -d '{"texts": ["tu bahut accha hai", "chup kar bewakoof"]}'
 ```
 
-### Docker
-```bash
-# after training, so outputs/lora/adapter exists
-docker build -t hinglish-toxic .
-docker run -p 8000:8000 hinglish-toxic
-```
+## Deploy on Render
+1. Commit the trained adapter folder `outputs/lora/adapter/`.
+2. In Render: **New > Blueprint**, select this repository, then apply `render.yaml`.
 
-## Deploy
-The adapter is small (a few MB), so it deploys easily on Hugging Face Spaces (Docker SDK), Render or any free-tier VM.
+The Docker build merges the LoRA adapter, exports it to ONNX and quantizes it. The results table above was
+measured with the PyTorch model, not the quantized one.
 
 ## Structure
 ```
@@ -125,9 +125,12 @@ src/
   train_lora.py      # LoRA fine-tuning + MLflow
   predict.py         # inference wrapper
   api.py             # FastAPI service
+  predict_onnx.py    # ONNX Runtime inference
+  text.py            # text cleaning
   error_analysis.py
 scripts/
   analyze_predictions.py   # per-script (Devanagari / Roman / English) breakdown
+  export_onnx.py           # LoRA merge + ONNX export + int8 quantization
 tests/
 ```
 

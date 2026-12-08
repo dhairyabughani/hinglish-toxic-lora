@@ -1,25 +1,10 @@
 """Data loading + light text normalisation for Hinglish (Romanised Hindi + English)."""
 from __future__ import annotations
 
-import re
-
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-_URL = re.compile(r"https?://\S+|www\.\S+")
-_USER = re.compile(r"@\w+")
-_REPEAT = re.compile(r"(.)\1{2,}")  # soooo -> soo
-_SPACE = re.compile(r"\s+")
-
-
-def clean_text(text: str) -> str:
-    """Normalise noisy social-media text without destroying Hinglish spelling variants."""
-    text = str(text).lower()
-    text = _URL.sub(" <url> ", text)
-    text = _USER.sub(" <user> ", text)
-    text = _REPEAT.sub(r"\1\1", text)
-    return _SPACE.sub(" ", text).strip()
-
+from .text import clean_text
 
 def load_csv(path: str, text_col: str = "text", label_col: str = "label") -> pd.DataFrame:
     df = pd.read_csv(path)

@@ -5,9 +5,12 @@ venv/
 .env
 mlruns/
 mlflow.db
-outputs/
+outputs/*
+!outputs/lora/
+outputs/lora/*
+!outputs/lora/adapter/
 raw/
 data/dataset.csv
 *.joblib
 .pytest_cache/
-!outputs/lora/adapter/
+onnx_model/

@@ -1,0 +1,4 @@
+transformers==5.27.0
+peft==0.22.0
+onnx==1.23.2
+onnxruntime==1.32.0

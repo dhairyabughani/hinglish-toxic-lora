@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+mlruns
+mlflow.db
+raw
+data
+notebooks
+tests
+onnx_model
